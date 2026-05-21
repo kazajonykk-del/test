@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTDT — Test Yaratish Konstruktori</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Telegram WebApp JS SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 sm:p-6 pb-24">
+
+    <!-- Asosiy Konteyner -->
+    <div class="max-w-2xl mx-auto space-y-6">
+        
+        <!-- Sarlavha -->
+        <div class="text-center py-4">
+            <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                KTDT — Test Konstruktori
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 mt-2">
+                O'zingiz Test Yarating!
+            </h1>
+            <p class="text-slate-400 text-sm mt-1">Kompyuter tizimlarining dasturiy ta'minoti fani bo'yicha o'z savollaringizni tuzing</p>
+        </div>
+
+        <!-- 1-QADAM: Ro'yxatdan o'tish oynasi -->
+        <div id="auth-section" class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl space-y-5">
+            <div class="bg-slate-700/30 border border-slate-700/50 p-4 rounded-xl text-sm text-slate-300 space-y-2">
+                <p class="font-semibold text-amber-400 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i> Konstruktor qoidalari:
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-slate-400 text-xs">
+                    <li class="text-rose-400 font-semibold">Kamida 10 ta savol tuzishingiz shart!</li>
+                    <li>Har bir savolga 4 ta variant yozing</li>
+                    <li>To'g'ri javobni variant yonidagi doiracha orqali belgilang</li>
+                    <li>Yakunda test o'qituvchiga muvaffaqiyatli yuboriladi</li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-slate-300 text-sm font-semibold mb-1">Ism va Familiyangiz</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </span>
+                        <input type="text" id="fullname" placeholder="Masalan: Jamshid Alimov" 
+                               class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-white placeholder-slate-500 transition duration-150">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 text-sm font-semibold mb-1">Akademik Guruh</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </span>
+                        <input type="text" id="group" placeholder="Masalan: 301-guruh" 
+                               class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-white placeholder-slate-500 transition duration-150">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 text-sm font-semibold mb-1">Telefon raqam</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </span>
+                        <input type="tel" id="phone" placeholder="Masalan: +998901234567" 
+                               class="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-white placeholder-slate-500 transition duration-150">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startConstructor()" 
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30">
+                <span>Konstruktorga o'tish</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- 2-QADAM: Test Yaratish Konstruktori Oynasi -->
+        <div id="constructor-section" class="hidden space-y-6">
+            
+            <!-- Tepalik Holat Paneli -->
+            <div class="sticky top-0 z-10 bg-slate-900/90 backdrop-blur-md py-3 flex items-center justify-between border-b border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <span class="bg-indigo-500 text-white text-xs font-bold px-2.5 py-1 rounded-full w-max animate-pulse" id="total-questions-badge">
+                        Savollar: 1 ta
+                    </span>
+                    <!-- Majburiy shart ko'rsatkichi -->
+                    <span id="validation-alert-badge" class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full w-max">
+                        Kamida 10 ta bo'lishi shart!
+                    </span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="addQuestion()" class="flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-md shadow-indigo-600/20">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Savol qo'shish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Xatoliklarni ko'rsatish uchun xabar paneli -->
+            <div id="error-toast" class="hidden bg-rose-500/10 border border-rose-500/20 text-rose-400 p-3 rounded-xl text-xs flex items-center gap-2 transition duration-200">
+                <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0"></i>
+                <span id="error-message">Iltimos, barcha maydonlarni to'ldiring!</span>
+            </div>
+
+            <!-- Savollar Ro'yxati Joylashadigan Konteyner -->
+            <div id="questions-list" class="space-y-6">
+                <!-- Savol kartalari dinamik ravishda JS orqali joylanadi -->
+            </div>
+
+            <!-- Pastki Tugmalar -->
+            <div class="bg-slate-850 border border-slate-700/50 p-4 rounded-2xl flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <div class="text-left w-full sm:w-auto">
+                    <h4 class="text-sm font-bold text-slate-200">Testni yakunlashga tayyormisiz?</h4>
+                    <p id="footer-status-text" class="text-xs text-rose-400 mt-0.5 flex items-center gap-1">
+                        <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Yuborish uchun yana <span id="remaining-count" class="font-bold text-sm">9</span> ta savol tuzishingiz kerak.
+                    </p>
+                </div>
+                <button id="submit-btn" onclick="submitTest()" 
+                        class="w-full sm:w-auto bg-slate-700 text-slate-400 cursor-not-allowed font-extrabold px-6 py-3 rounded-xl transition duration-150 flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5" id="submit-icon"></i>
+                    <span id="submit-btn-text">Botga yuborish (Kamida 10 ta)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3-QADAM: Yakuniy natija oynasi -->
+        <div id="result-section" class="hidden text-center py-12 bg-slate-800 border border-slate-700 rounded-3xl space-y-6">
+            <div class="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-4xl animate-bounce">
+                <i data-lucide="badge-check" class="w-12 h-12"></i>
+            </div>
+            
+            <div class="space-y-2">
+                <h2 class="text-2xl font-extrabold text-emerald-400">Test Muvaffaqiyatli Yaratildi!</h2>
+                <p class="text-slate-400 text-sm max-w-sm mx-auto">Siz tuzgan test savollari jamlandi va tekshirish uchun o'qituvchiga yuborilmoqda.</p>
+            </div>
+
+            <div class="bg-slate-900/50 border border-slate-700 p-4 rounded-xl max-w-sm mx-auto space-y-3 text-left">
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-slate-400">Tuzuvchi:</span>
+                    <span id="res-name" class="font-semibold text-slate-200">-</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-slate-400">Guruh:</span>
+                    <span id="res-group" class="font-semibold text-slate-200">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Tuzilgan savollar:</span>
+                    <span id="res-count" class="font-extrabold text-emerald-400">0 ta</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500 animate-pulse">Ushbu oyna 3 soniyadan so'ng avtomatik yopiladi...</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Lucide ikonlarini yuklash
+        lucide.createIcons();
+
+        // Telegram WebApp SDK
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // Tuzilgan savollar saqlanadigan asosiy massiv
+        let questions = [
+            {
+                q: "",
+                options: ["", "", "", ""],
+                correct: 0
+            }
+        ];
+
+        let userData = {
+            name: "",
+            group: "",
+            phone: ""
+        };
+
+        // Konstruktorni boshlash
+        function startConstructor() {
+            const nameInput = document.getElementById('fullname').value.trim();
+            const groupInput = document.getElementById('group').value.trim();
+            const phoneInput = document.getElementById('phone').value.trim();
+
+            if (!nameInput || !groupInput || !phoneInput) {
+                tg.showAlert("Iltimos, barcha maydonlarni to'ldiring!");
+                return;
+            }
+
+            userData.name = nameInput;
+            userData.group = groupInput;
+            userData.phone = phoneInput;
+
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('constructor-section').classList.remove('hidden');
+
+            renderQuestions();
+        }
+
+        // Quvirlar, sonlar va yuborish tugmasi holatini boshqarish
+        function updateStatusControls() {
+            const currentCount = questions.length;
+            const badge = document.getElementById('total-questions-badge');
+            const alertBadge = document.getElementById('validation-alert-badge');
+            const footerText = document.getElementById('footer-status-text');
+            const remainingSpan = document.getElementById('remaining-count');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-btn-text');
+            const submitIcon = document.getElementById('submit-icon');
+
+            badge.innerText = `Savollar: ${currentCount} ta`;
+
+            if (currentCount < 10) {
+                const diff = 10 - currentCount;
+                // Kamida 10 ta bo'lmaganda vizual ogohlantirishlar
+                alertBadge.className = "bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full w-max";
+                alertBadge.innerText = `Yana ${diff} ta savol kerak!`;
+
+                footerText.className = "text-xs text-rose-400 mt-0.5 flex items-center gap-1 animate-pulse";
+                footerText.innerHTML = `<i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Yuborish uchun yana <span class="font-bold text-sm text-rose-300 mx-1">${diff}</span> ta savol tuzishingiz shart.`;
+                
+                // Tugmani faolsizlantirish
+                submitBtn.className = "w-full sm:w-auto bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed font-extrabold px-6 py-3 rounded-xl transition duration-150 flex items-center justify-center gap-2";
+                submitText.innerText = "Botga yuborish (Kamida 10 ta)";
+                submitIcon.setAttribute('data-lucide', 'lock');
+            } else {
+                // Majburiy shart bajarilganda
+                alertBadge.className = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full w-max";
+                alertBadge.innerText = "Shart bajarildi!";
+
+                footerText.className = "text-xs text-emerald-400 mt-0.5 flex items-center gap-1";
+                footerText.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Ma'lumotlar to'liq! Yuborishga tayyor.`;
+                
+                // Tugmani faollashtirish
+                submitBtn.className = "w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer font-extrabold px-6 py-3 rounded-xl transition duration-150 flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30";
+                submitText.innerText = "Botga yuborish";
+                submitIcon.setAttribute('data-lucide', 'send');
+            }
+            lucide.createIcons();
+        }
+
+        // Savollar ro'yxatini render qilish
+        function renderQuestions() {
+            const listDiv = document.getElementById('questions-list');
+            listDiv.innerHTML = "";
+
+            updateStatusControls();
+
+            questions.forEach((question, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-md transition-all relative";
+
+                // Savolni o'chirish tugmasi (Kamida bitta savol qolishi kerak)
+                let deleteBtnHtml = "";
+                if (questions.length > 1) {
+                    deleteBtnHtml = `
+                        <button onclick="removeQuestion(${qIdx})" class="absolute top-4 right-4 text-slate-500 hover:text-rose-400 transition" title="Savolni o'chirish">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${deleteBtnHtml}
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Savol #${qIdx + 1}</span>
+                    </div>
+
+                    <!-- Savol matni -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Savol matnini yozing:</label>
+                        <input type="text" value="${question.q}" oninput="updateQuestionText(${qIdx}, this.value)" 
+                               placeholder="Masalan: Operatsion tizim nima?" 
+                               class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm text-white">
+                    </div>
+
+                    <!-- Variantlar -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-semibold text-slate-400">Javob variantlarini yozing va to'g'ri javobni tanlang:</label>
+                        
+                        ${question.options.map((option, oIdx) => {
+                            const letter = String.fromCharCode(65 + oIdx); // A, B, C, D
+                            const isCorrect = question.correct === oIdx;
+                            return `
+                                <div class="flex items-center gap-3">
+                                    <!-- To'g'ri javobni tanlash radiosi -->
+                                    <button onclick="setCorrectOption(${qIdx}, ${oIdx})" class="flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${isCorrect ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 hover:border-slate-400 text-transparent'}">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                    </button>
+                                    
+                                    <!-- Variant kiritish inputi -->
+                                    <div class="relative w-full">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-bold text-indigo-400">${letter}</span>
+                                        <input type="text" value="${option}" oninput="updateOptionText(${qIdx}, ${oIdx}, this.value)" 
+                                               placeholder="Variant ${letter} ni kiriting" 
+                                               class="w-full pl-8 pr-4 py-2 bg-slate-900/60 border ${isCorrect ? 'border-emerald-500/50 focus:ring-emerald-500' : 'border-slate-700 focus:ring-indigo-500'} rounded-xl focus:outline-none focus:ring-2 text-xs text-slate-200">
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+
+                listDiv.appendChild(card);
+            });
+
+            // Yangi qo'shilgan elementlar uchun Lucide ikonlarini yangilash
+            lucide.createIcons();
+        }
+
+        // Savol matnini yangilash
+        function updateQuestionText(qIdx, value) {
+            questions[qIdx].q = value;
+        }
+
+        // Variant matnini yangilash
+        function updateOptionText(qIdx, oIdx, value) {
+            questions[qIdx].options[oIdx] = value;
+        }
+
+        // To'g'ri javobni belgilash
+        function setCorrectOption(qIdx, oIdx) {
+            questions[qIdx].correct = oIdx;
+            renderQuestions();
+        }
+
+        // Yangi bo'sh savol qo'shish
+        function addQuestion() {
+            questions.push({
+                q: "",
+                options: ["", "", "", ""],
+                correct: 0
+            });
+            renderQuestions();
+            
+            // Sahifani eng pastiga silliq siljitish
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 50);
+        }
+
+        // Savolni o'chirish
+        function removeQuestion(qIdx) {
+            questions.splice(qIdx, 1);
+            renderQuestions();
+        }
+
+        // Ma'lumotlarni tekshirish (Validation) va yuborish
+        function submitTest() {
+            const errorToast = document.getElementById('error-toast');
+            const errorMsg = document.getElementById('error-message');
+
+            // 1. Kamida 10 ta savol mavjudligini tekshirish
+            if (questions.length < 10) {
+                const lackCount = 10 - questions.length;
+                errorMsg.innerText = `Xatolik: Kamida 10 ta savol tuzishingiz shart! (Hozirda: ${questions.length} ta, yana ${lackCount} ta kerak)`;
+                errorToast.classList.remove('hidden');
+                window.scrollTo({ top: errorToast.offsetTop - 100, behavior: 'smooth' });
+                tg.showAlert(`Iltimos, kamida 10 ta savol tuzing! Hozirda jami ${questions.length} ta savol mavjud.`);
+                return;
+            }
+
+            // 2. Har bir savol va uning variantlari to'ldirilganligini tekshirish
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                if (!q.q.trim()) {
+                    errorMsg.innerText = `Xatolik: #${i + 1}-savol matni yozilmagan!`;
+                    errorToast.classList.remove('hidden');
+                    window.scrollTo({ top: errorToast.offsetTop - 100, behavior: 'smooth' });
+                    tg.showAlert(`#${i + 1}-savol matnini kiriting!`);
+                    return;
+                }
+                for (let j = 0; j < q.options.length; j++) {
+                    if (!q.options[j].trim()) {
+                        errorMsg.innerText = `Xatolik: #${i + 1}-savolning ${String.fromCharCode(65 + j)} varianti kiritilmagan!`;
+                        errorToast.classList.remove('hidden');
+                        window.scrollTo({ top: errorToast.offsetTop - 100, behavior: 'smooth' });
+                        tg.showAlert(`#${i + 1}-savolning barcha variantlarini to'ldiring!`);
+                        return;
+                    }
+                }
+            }
+
+            // Xatolik yo'q bo'lsa, toastni yashirish
+            errorToast.classList.add('hidden');
+
+            // UI ni yakuniy oynaga o'tkazish
+            document.getElementById('constructor-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+
+            document.getElementById('res-name').innerText = userData.name;
+            document.getElementById('res-group').innerText = userData.group;
+            document.getElementById('res-count').innerText = `${questions.length} ta`;
+
+            // Botga yuboriladigan yakuniy paket
+            const finalPayload = {
+                action: "test_created",
+                creator: {
+                    name: userData.name,
+                    group: userData.group,
+                    phone: userData.phone
+                },
+                questions: questions
+            };
+
+            // Ma'lumotlarni Telegramga uzatish va WebApp'ni yopish
+            setTimeout(() => {
+                tg.sendData(JSON.stringify(finalPayload));
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
